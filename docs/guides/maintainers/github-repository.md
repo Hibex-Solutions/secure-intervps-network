@@ -62,9 +62,17 @@ Em **Pull Requests**:
 Página: **Settings → Collaborators and teams** (`/settings/access`).
 
 - [ ] Confirmar que o usuário em [`.github/CODEOWNERS`](../../../.github/CODEOWNERS) tem papel
-      **Write**, **Maintain** ou **Admin** no repositório (direto ou por um time).
-- [ ] Abrir o arquivo `.github/CODEOWNERS` no GitHub: se houver erro, o GitHub o marca na própria
-      linha. Sem erro, nada aparece.
+      **Write**, **Maintain** ou **Admin** no repositório (direto ou por um time). Quem é
+      *owner* da organização já tem **Admin** em todos os repositórios e **não aparece** nesta
+      lista; isso é normal.
+- [ ] Conferir se o GitHub aceitou o arquivo. A forma mais confiável é a API, que lista os erros
+      encontrados (a resposta esperada é `{"errors": []}`):
+
+  ```sh
+  curl -s https://api.github.com/repos/Hibex-Solutions/secure-intervps-network/codeowners/errors
+  ```
+
+  Na página do arquivo no GitHub, um erro aparece sublinhado, com a explicação ao passar o mouse.
 - [ ] Quando houver mais mantenedores, criar um time na organização (por exemplo,
       `sivn-maintainers`), dar a ele acesso de escrita e trocar o usuário pelo time.
 
@@ -148,8 +156,8 @@ Depois de marcar *Discussions* na seção 3, abra a aba **Discussions** (`/discu
   | *Announcements* | Anúncios | *Announcement* (só mantenedores publicam) |
 
 - [ ] Apagar *General*, *Polls* e *Show and tell*.
-- [ ] Avisar quem mantém para atualizar o [`SUPPORT.md`](../../../SUPPORT.md) (hoje diz "quando
-      estiver ativado") e incluir o link de Discussions em `.github/ISSUE_TEMPLATE/config.yml`.
+- [ ] Conferir que o [`SUPPORT.md`](../../../SUPPORT.md) e o
+      `.github/ISSUE_TEMPLATE/config.yml` apontam para o Discussions.
 
 ### Rótulos
 
@@ -165,8 +173,9 @@ há a opção de issue em branco.
 
 ### Código de conduta
 
-- [ ] Quando a Hibex definir o endereço de contato, atualizar o
-      [`CODE_OF_CONDUCT.md`](../../../CODE_OF_CONDUCT.md).
+- [ ] Conferir que o endereço de contato do
+      [`CODE_OF_CONDUCT.md`](../../../CODE_OF_CONDUCT.md), `opensource@hibex.co`, recebe
+      mensagens e que alguém da Hibex as acompanha.
 
 Verificação geral: **Insights → Community Standards** (`/community`) deve mostrar todos os itens
 marcados.

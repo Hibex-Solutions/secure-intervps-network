@@ -3,6 +3,9 @@ contact_links:
   - name: Vulnerabilidade de segurança
     url: https://github.com/Hibex-Solutions/secure-intervps-network/security/advisories/new
     about: Relate vulnerabilidades em privado. Nunca abra uma issue pública (veja o SECURITY.md).
-  - name: Dúvidas e suporte
+  - name: Dúvidas e ideias
+    url: https://github.com/Hibex-Solutions/secure-intervps-network/discussions
+    about: Dúvidas de uso e ideias vão para o GitHub Discussions, não para as issues.
+  - name: Suporte
     url: https://github.com/Hibex-Solutions/secure-intervps-network/blob/main/SUPPORT.md
-    about: Onde tirar dúvidas de uso.
+    about: Onde pedir cada tipo de ajuda.
