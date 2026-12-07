@@ -37,9 +37,10 @@ Em **Settings → Rules → Rulesets**, uma regra para a `main`:
 
 ## 4. Donos do código
 
-- [ ] Criar o time `sivn-maintainers` na organização e dar a ele acesso de escrita, **ou**
-      trocar o time em [`.github/CODEOWNERS`](../../../.github/CODEOWNERS) pelo usuário de quem
-      mantém. Enquanto o dono não existir, o GitHub mostra o arquivo como inválido.
+- [ ] Confirmar que o usuário em [`.github/CODEOWNERS`](../../../.github/CODEOWNERS) tem acesso
+      de escrita ao repositório. Sem esse acesso, o GitHub mostra o arquivo como inválido.
+- [ ] Quando houver mais mantenedores, criar um time na organização (por exemplo,
+      `sivn-maintainers`), dar a ele acesso de escrita e trocar o usuário pelo time.
 
 ## 5. Segurança
 
