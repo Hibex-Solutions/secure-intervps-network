@@ -34,6 +34,7 @@ uma decisão da visão, a ADR vale mais.
 | [0020](0020-node-baseline.md) | Linha de base do nó: SSH, atualizações, relógio, fuso e hostname | aceita |
 | [0021](0021-standard-format.md) | Formato da norma: contrato e resultado, conformidade e versão | aceita |
 | [0022](0022-forwarding-with-docker.md) | Encaminhamento de pacotes nos nós com Docker | aceita |
+| [0023](0023-web-focus-and-small-scale.md) | Foco em software web, escala pequena e simplicidade deliberada | aceita |
 
 ## Como propor uma decisão nova
 

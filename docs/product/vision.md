@@ -1,6 +1,6 @@
 # Secure Inter-VPS Network (SIVN) — Visão do produto
 
-> **A Unified Infrastructure & Deployment Network Standard**
+> **A Unified Infrastructure & Deployment Network Standard for Web Software**
 
 | | |
 |---|---|
@@ -23,10 +23,11 @@ aproveitado dele está escrito aqui.
 
 ## 1. Em uma frase
 
-O SIVN é um **padrão aberto, verificável e independente de provedor** para transformar algumas
-VPS comuns numa **rede privada segura entre elas**, pronta para receber software em contêineres
-com o Kamal, com **ferramentas que diagnosticam e aplicam** o padrão em cada servidor e
-**documentação versionada** que ensina e justifica cada escolha.
+O SIVN é um **padrão aberto, verificável e independente de provedor** para pôr **software
+web** no ar em algumas VPS comuns, ligadas por uma **rede privada segura** entre elas: deploy
+com o Kamal, **ferramentas que diagnosticam e aplicam** o padrão em cada servidor e
+**documentação versionada** que ensina e justifica cada escolha. Ele foi feito para equipes e
+infraestruturas **pequenas**, e por isso escolhe ser simples.
 
 ## 2. O problema
 
@@ -51,7 +52,8 @@ que junte as partes, diga como cada servidor deve estar e permita verificar isso
 
 **Pequenas equipes de desenvolvimento de software profissional** que:
 
-- implantam os próprios sistemas em poucas VPS (de 3 a algumas dezenas);
+- implantam os próprios **sistemas web** (sites, aplicações e APIs) em poucas VPS (de 3 a
+  algumas dezenas);
 - querem custo baixo e liberdade de provedor;
 - não têm, ou não querem ter, uma equipe dedicada de infraestrutura;
 - querem operar com boas práticas de segurança **desde o primeiro dia**, não depois do
@@ -59,6 +61,18 @@ que junte as partes, diga como cada servidor deve estar e permita verificar isso
 
 Não é para quem já usa Kubernetes gerenciado, nuvem pública com serviços gerenciados
 (bancos, balanceadores, VPC) ou precisa de alta disponibilidade multi-região.
+
+### Pequeno e simples, por escolha
+
+O SIVN atende **uma faixa pequena** de propósito. Até 254 nós por papel, malha completa e
+configuração aplicada nó a nó são limites aceitos em troca de um modelo que uma equipe pequena
+consegue entender, conferir e operar sozinha. Alguns endereços ficam sem uso, e isso também é
+proposital: o papel se lê no próprio IP.
+
+Uma equipe ou uma infraestrutura que cresça muito além disso já está numa escala em que outros
+modelos servem melhor, como um orquestrador, a rede gerenciada de uma nuvem ou uma VPN com
+roteamento. O SIVN não tenta competir com eles: ele é um modelo **seguro, mais simples e
+menor** ([ADR-0023](../adrs/0023-web-focus-and-small-scale.md)).
 
 ## 4. A promessa
 
@@ -572,12 +586,12 @@ acme-infra/
 
 - **Repositório:** `Hibex-Solutions/secure-intervps-network`
 - **Nome:** Secure Inter-VPS Network (SIVN)
-- **Subtítulo:** *A Unified Infrastructure & Deployment Network Standard*
-- **Descrição:** *An open, provider-agnostic standard and toolkit to build a secure private
-  network across VPSs — Ubuntu Server 26.04, WireGuard mesh, UFW, Docker and Kamal — with
+- **Subtítulo:** *A Unified Infrastructure & Deployment Network Standard for Web Software*
+- **Descrição:** *An open, provider-agnostic standard and toolkit to run web software on a small, secure
+  private network of VPSs — Ubuntu Server 26.04, WireGuard mesh, UFW, Docker and Kamal — with
   definition files, diagnose/apply tooling, runbooks and a backup policy.*
 - **Topics:** `wireguard` `vps` `kamal` `docker` `ufw` `ubuntu` `infrastructure` `devops`
-  `security` `standard`
+  `security` `standard` `web` `web-applications`
 
 ### Idioma
 
@@ -659,6 +673,11 @@ trabalho é conduzido por especificações (OpenSpec); decisões são tomadas po
 - Monitoramento e observabilidade.
 - Orquestradores além do Kamal (Kubernetes, Swarm, Nomad).
 - Gestão de segredos além da recomendação de um cofre.
+- Serviços expostos à internet por protocolos que não sejam HTTP/HTTPS (e-mail, jogos, VPN para
+  terceiros).
+- Redes além da escala pequena: mais de 254 nós por papel ou de 254 estações por tipo, ou uma
+  operação que exija mais que a malha completa e a configuração nó a nó
+  ([ADR-0023](../adrs/0023-web-focus-and-small-scale.md)).
 
 ## 20. Riscos e pontos a validar
 
@@ -721,3 +740,4 @@ Ordem sugerida de mudanças no OpenSpec:
 | D25 | CLI **`hibex-sivn`**; caminhos FHS (`/opt`, `/etc`, `/var/lib`, `/var/log` com `hibex-sivn`); `hibex-sivn` nomeia o que se instala, `sivn` é o vocabulário da norma | [0015](../adrs/0015-naming-and-paths.md) |
 | D26 | Cópia externa de backup com **restic**, modo só-acréscimo recomendado | [0017](../adrs/0017-backup.md) |
 | D27 | Navegação do site **segue o design system** (três cantos, sem barra lateral); o que faltar vira pedido ao design system | [0019](../adrs/0019-site.md) |
+| D28 | Foco em **software web**, **equipes e infraestrutura pequenas** e **simplicidade deliberada**; o foco aparece no subtítulo, não no nome | [0023](../adrs/0023-web-focus-and-small-scale.md) |
