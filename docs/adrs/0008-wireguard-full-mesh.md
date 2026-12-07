@@ -1,6 +1,6 @@
 # ADR-0008 — WireGuard em malha completa, sem hub
 
-- **Situação:** aceita
+- **Situação:** aceita; item 2 substituído pela [ADR-0022](0022-forwarding-with-docker.md)
 - **Data:** 2026-12-06
 - **Decisões da visão:** D1 e parte de D21 (seção 8.2 de [`docs/product/vision.md`](../product/vision.md))
 
@@ -24,7 +24,9 @@ ainda precisaria de `ip_forward`.
 
 1. **Malha completa**: cada nó **DEVE** ser peer de todos os outros nós, e cada estação de
    operador **DEVE** ser peer de todos os nós.
-2. Nenhum nó encaminha tráfego de outro: `ip_forward` **DEVE** ficar desligado.
+2. ~~Nenhum nó encaminha tráfego de outro: `ip_forward` **DEVE** ficar desligado.~~
+   Substituído pela [ADR-0022](0022-forwarding-with-docker.md): o efeito continua exigido,
+   mas o `ip_forward` precisa ficar ligado nos nós com Docker.
 3. O `AllowedIPs` de cada peer **DEVE** conter apenas o endereço `/32` dele. Com isso, o
    `AllowedIPs` funciona como **autenticação de origem**: um nó comprometido não consegue se
    passar por outro nó nem por um operador.

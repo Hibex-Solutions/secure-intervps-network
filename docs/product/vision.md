@@ -188,7 +188,8 @@ Não existe hub. **Cada nó é peer de todos os outros nós, e cada estação de
 todos os nós.**
 
 - Se um nó cair, os demais continuam alcançáveis, pelos operadores e entre si.
-- Nenhum nó encaminha tráfego de outro (`ip_forward` desligado): nenhum nó é roteador.
+- Nenhum nó encaminha o tráfego da malha para outros peers nem para fora dele: nenhum nó é
+  roteador ([ADR-0022](../adrs/0022-forwarding-with-docker.md)).
 - **O `AllowedIPs` funciona como autenticação de origem.** O nó db aceita o nó web apenas como
   `10.50.1.1/32`. Um nó web comprometido **não consegue se passar por um operador**
   (`172.16.x`), então regras como "SSH só a partir de operadores" valem de fato, e o movimento
@@ -693,7 +694,7 @@ Ordem sugerida de mudanças no OpenSpec:
 
 | # | Decisão | ADR |
 |---|---|---|
-| D1 | Rede em **malha completa**, sem hub: cada nó e cada estação de operador é peer de todos os nós; sem `ip_forward`; `AllowedIPs` como autenticação de origem | [0008](../adrs/0008-wireguard-full-mesh.md) |
+| D1 | Rede em **malha completa**, sem hub: cada nó e cada estação de operador é peer de todos os nós; nenhum nó encaminha tráfego da malha; `AllowedIPs` como autenticação de origem | [0008](../adrs/0008-wireguard-full-mesh.md), [0022](../adrs/0022-forwarding-with-docker.md) |
 | D2 | **TOML + Python 3**, só com a biblioteca padrão nos nós | [0014](../adrs/0014-python-and-toml.md) |
 | D3 | Arquivo único de definição: **`sivn-network.toml`** | [0014](../adrs/0014-python-and-toml.md) |
 | D4 | Nomes de arquivos e pastas **em inglês**; textos **em pt-BR** | [0002](../adrs/0002-language.md) |
