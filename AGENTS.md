@@ -15,7 +15,7 @@ que ampliem a escala ou o tipo de serviço sem uma ADR nova.
 
 Comece pela [visão do produto](docs/product/vision.md) e pelo
 [índice de ADRs](docs/adrs/README.md). Estado atual: pré-1.0; há a norma 0.1.0 (ainda não
-publicada) e nenhum código.
+publicada) e o primeiro código: o comando `validate` do `hibex-sivn`, em `eng/`.
 
 ## Idioma ([ADR-0002](docs/adrs/0002-language.md))
 
@@ -76,6 +76,17 @@ ou na documentação; se a tarefa exigir isso, pare e proponha uma ADR nova. As 
 - `hibex-sivn` para o que se instala numa máquina, `sivn` para o vocabulário da norma
   ([0015](docs/adrs/0015-naming-and-paths.md));
 - estações Linux e macOS; Windows só via WSL2 ([0016](docs/adrs/0016-operator-workstations.md)).
+
+## Código ([ADR-0025](docs/adrs/0025-engineering-conventions.md))
+
+- Python 3.11 ou mais recente, **só a biblioteca padrão** no ferramental; anotações de tipo em
+  todo o código.
+- Testes com `unittest`, um por cenário das especificações:
+  `python3 -m unittest discover -s eng/tests -t eng`.
+- Formatação e lint com o ruff, na versão do `pyproject.toml`: `ruff format` e `ruff check`.
+- A estrutura do `sivn-network.toml` está em `eng/schemas/sivn-network.schema.json`; as regras
+  da norma, em `eng/hibex_sivn/rules/`, uma função por ID
+  ([ADR-0024](docs/adrs/0024-definition-file-validation.md)).
 
 ## Segurança e segredos
 

@@ -1,0 +1,39 @@
+# CI do ferramental (ADR-0025): lint e testes em todas as versões do Python suportadas.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Instalar o ruff na versão do pyproject.toml
+        run: pip install "ruff==0.17.6"
+      - run: ruff check
+      - run: ruff format --check
+
+  test:
+    name: Testes (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Rodar os testes
+        run: python -m unittest discover -s eng/tests -t eng -v

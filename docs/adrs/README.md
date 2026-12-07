@@ -35,6 +35,8 @@ uma decisão da visão, a ADR vale mais.
 | [0021](0021-standard-format.md) | Formato da norma: contrato e resultado, conformidade e versão | aceita |
 | [0022](0022-forwarding-with-docker.md) | Encaminhamento de pacotes nos nós com Docker | aceita |
 | [0023](0023-web-focus-and-small-scale.md) | Foco em software web, escala pequena e simplicidade deliberada | aceita |
+| [0024](0024-definition-file-validation.md) | Validação do arquivo de definição: esquema como fonte e validador próprio | aceita |
+| [0025](0025-engineering-conventions.md) | Convenções de engenharia do código Python | aceita |
 
 ## Como propor uma decisão nova
 

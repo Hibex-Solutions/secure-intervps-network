@@ -322,16 +322,19 @@ Um **único arquivo**, `sivn-network.toml`, descreve a rede inteira: rede, nós,
 operadores. A mesma cópia vai para todos os nós; cada nó se identifica pelo hostname ou pela
 opção `--node`.
 
-Esboço (o esquema exato será definido na especificação do ferramental):
+O formato exato está no esquema
+[`eng/schemas/sivn-network.schema.json`](../../eng/schemas/sivn-network.schema.json), e um
+exemplo comentado, em
+[`eng/templates/sivn-network.example.toml`](../../eng/templates/sivn-network.example.toml). Os
+dois são a referência; o resumo abaixo só mostra a forma:
 
 ```toml
-standard = "1.0"
+standard = "0.1"
 
 [network]
 name          = "acme-prod"
 workload_cidr = "10.50.0.0/16"
 operator_cidr = "172.16.0.0/16"
-wg_interface  = "sivn0"
 wg_port       = 51820
 
 [nodes.web-01]
@@ -361,12 +364,16 @@ vpn_ip        = "10.50.3.1"
 wg_public_key = "..."
 
 [operators.maria]
+kind          = "person"
 vpn_ip        = "172.16.1.1"
 wg_public_key = "..."
 ```
 
 - Tabelas com chave (`[nodes.db-01]`): o próprio TOML recusa nomes duplicados.
-- Um **JSON Schema** valida o arquivo antes de qualquer ação.
+- Um **JSON Schema** valida a estrutura do arquivo antes de qualquer ação, e as regras da norma
+  que dependem só do arquivo são verificadas em seguida
+  ([ADR-0024](../adrs/0024-definition-file-validation.md)). O nome da interface não aparece no
+  arquivo: é sempre `sivn0` (SIVN-WG-001).
 - **Chaves públicas ficam no arquivo** (chave pública não é segredo). **Chaves privadas nunca**:
   são geradas no próprio nó ou na própria estação e não saem de lá.
 
