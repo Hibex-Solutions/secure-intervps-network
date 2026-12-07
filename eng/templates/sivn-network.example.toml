@@ -1,0 +1,62 @@
+#:schema https://vpsnetwork.hibex.co/v0.1/schemas/sivn-network.schema.json
+#
+# Arquivo de definição de uma rede SIVN: a menor rede conforme, com um nó de cada papel.
+# Copie para `sivn-network.toml`, troque os valores de exemplo e valide com:
+#
+#     python3 -m hibex_sivn validate sivn-network.toml
+#
+# Os endereços públicos abaixo são de documentação (203.0.113.0/24): troque pelos das suas VPS.
+# Este arquivo NÃO DEVE conter chaves privadas (SIVN-WG-009). Só as chaves públicas ficam aqui.
+
+# Versão da norma pela qual o arquivo é avaliado.
+standard = "0.1"
+
+[network]
+name = "acme-prod"
+# Faixa /16 dos nós. O terceiro octeto indica o papel: 1 web, 2 db, 3 backup (SIVN-ADDR-002).
+workload_cidr = "10.50.0.0/16"
+# Faixa /16 das estações. O terceiro octeto indica o tipo: 1 pessoas, 2 automação (SIVN-ADDR-003).
+operator_cidr = "172.16.0.0/16"
+# Porta UDP do WireGuard. Padrão: 51820.
+# wg_port = 51820
+
+# Um nó por tabela. O nome é o hostname da VPS (SIVN-BASE-008).
+# `wg_public_key` fica de fora até o bootstrap do nó gerar o par de chaves: até lá, o `validate`
+# mostra um aviso de nó pendente, sem tornar o arquivo não conforme.
+
+[nodes.web-01]
+role = "web"
+public_ip = "203.0.113.10"
+vpn_ip = "10.50.1.1"
+description = "Aplicações (Kamal), atende em 80/443"
+
+[nodes.db-01]
+role = "db"
+public_ip = "203.0.113.20"
+vpn_ip = "10.50.2.1"
+description = "Bancos de dados"
+
+# Cada porta de banco é declarada como um serviço, só em nós db (SIVN-FW-006).
+[[nodes.db-01.services]]
+name = "postgres"
+port = 5432
+protocol = "tcp"          # padrão: tcp
+allow_roles = ["web"]     # papéis que alcançam a porta pela VPN
+allow_operators = false   # padrão: false; estações usam túnel SSH (SIVN-FW-008)
+
+[nodes.backup-01]
+role = "backup"
+public_ip = "203.0.113.30"
+vpn_ip = "10.50.3.1"
+description = "Backups centrais e cópia externa"
+
+# Estações de operadores. O nome da pessoa vira a conta `admin-<nome>` nos nós.
+[operators.maria]
+kind = "person"           # "person" ou "automation"
+vpn_ip = "172.16.1.1"
+
+# Retenção dos backups, por nível. Os valores abaixo são os padrões (SIVN-BKP-008).
+# O nó backup deve reter, em cada nível, pelo menos tanto quanto os nós db (SIVN-BKP-009).
+[backup]
+db_retention = { daily = 7, weekly = 5, monthly = 12, yearly = 5 }
+central_retention = { daily = 7, weekly = 5, monthly = 12, yearly = 5 }

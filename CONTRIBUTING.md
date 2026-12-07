@@ -31,6 +31,27 @@ O projeto é **conduzido por especificações** com o
 5. Correções pequenas (erros de digitação, links quebrados) podem ir direto para um pull
    request.
 
+## Código: testes e lint
+
+O código fica em `eng/` e segue a [ADR-0025](docs/adrs/0025-engineering-conventions.md). O
+ferramental só usa a biblioteca padrão do Python 3.11 ou mais recente; para rodar os testes, não
+é preciso instalar nada. A partir da raiz do repositório:
+
+```sh
+python3 -m unittest discover -s eng/tests -t eng
+```
+
+A formatação e o lint usam o [ruff](https://docs.astral.sh/ruff/), na versão fixada no
+`pyproject.toml` (por exemplo, `pipx install ruff==<versão>` ou `uvx ruff@<versão>`):
+
+```sh
+ruff format           # formata
+ruff check            # lint
+```
+
+A CI (GitHub Actions) roda o lint e os testes em todas as versões do Python suportadas, em todo
+pull request. Escreva os testes junto com o código, um para cada cenário da especificação.
+
 ## Branches e pull requests
 
 - Crie uma branch a partir da `main` com um nome curto em inglês, por exemplo

@@ -11,6 +11,15 @@ ferramental e o formato do arquivo de definição
 
 ### Adicionado
 
+- Comando `validate` do ferramental (`python3 -m hibex_sivn validate`): valida a estrutura do
+  `sivn-network.toml` e as regras da norma que dependem só dele (`SIVN-ROLE-001`,
+  `SIVN-ROLE-002`, `SIVN-ADDR-001` a `SIVN-ADDR-005`, `SIVN-FW-006`, `SIVN-BKP-008` e
+  `SIVN-BKP-009`), com relatório em pt-BR, saída `--json`, opção `--strict` e códigos de saída.
+- Esquema do arquivo de definição ([`eng/schemas/`](eng/schemas/sivn-network.schema.json)) e
+  arquivo de exemplo ([`eng/templates/`](eng/templates/sivn-network.example.toml)).
+- ADR-0024 (validação do arquivo de definição) e ADR-0025 (convenções de engenharia do código
+  Python).
+- CI no GitHub Actions: lint com o ruff e testes com Python 3.11 a 3.14.
 - ADR-0023: foco em software web, equipes e infraestrutura pequenas e simplicidade deliberada,
   refletido no subtítulo, na visão, no README e na descrição do repositório.
 - Norma 0.1.0 em [`docs/standards/`](docs/standards/README.md): 66 regras em oito áreas

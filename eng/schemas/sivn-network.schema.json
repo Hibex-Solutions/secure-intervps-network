@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vpsnetwork.hibex.co/v0.1/schemas/sivn-network.schema.json",
+  "title": "Arquivo de definição do SIVN (sivn-network.toml)",
+  "description": "Descreve uma rede SIVN: os nós, os operadores e a retenção dos backups. Norma 0.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "standard",
+    "network",
+    "nodes"
+  ],
+  "properties": {
+    "standard": {
+      "description": "Versão da norma (MAJOR.MINOR) pela qual o arquivo é avaliado.",
+      "enum": [
+        "0.1"
+      ]
+    },
+    "network": {
+      "description": "Dados da rede como um todo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "workload_cidr",
+        "operator_cidr"
+      ],
+      "properties": {
+        "name": {
+          "description": "nome da rede: letras minúsculas, números e hífen, começando por letra ou número",
+          "type": "string",
+          "maxLength": 63,
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "workload_cidr": {
+          "$ref": "#/$defs/cidr",
+          "description": "Faixa /16 dos nós (SIVN-ADDR-001)."
+        },
+        "operator_cidr": {
+          "$ref": "#/$defs/cidr",
+          "description": "Faixa /16 das estações (SIVN-ADDR-003)."
+        },
+        "wg_port": {
+          "$ref": "#/$defs/port",
+          "default": 51820,
+          "description": "Porta UDP do WireGuard."
+        }
+      }
+    },
+    "nodes": {
+      "description": "Nós da rede, um por tabela [nodes.<hostname>].",
+      "type": "object",
+      "propertyNames": {
+        "description": "hostname: letras minúsculas, números e hífen, começando e terminando por letra ou número",
+        "type": "string",
+        "maxLength": 63,
+        "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "operators": {
+      "description": "Estações de operadores, uma por tabela [operators.<nome>].",
+      "type": "object",
+      "default": {},
+      "propertyNames": {
+        "description": "nome de usuário Linux: letras minúsculas, números e hífen, começando por letra",
+        "type": "string",
+        "maxLength": 26,
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/operator"
+      }
+    },
+    "backup": {
+      "description": "Retenção dos backups (SIVN-BKP-008).",
+      "type": "object",
+      "default": {},
+      "additionalProperties": false,
+      "properties": {
+        "db_retention": {
+          "$ref": "#/$defs/retention",
+          "default": {}
+        },
+        "central_retention": {
+          "$ref": "#/$defs/retention",
+          "default": {}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ipv4": {
+      "description": "endereço IPv4, como 10.50.1.1",
+      "type": "string",
+      "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$"
+    },
+    "cidr": {
+      "description": "rede IPv4 em notação CIDR, como 10.50.0.0/16",
+      "type": "string",
+      "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])/(3[0-2]|[12]?[0-9])$"
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "role": {
+      "enum": [
+        "web",
+        "db",
+        "backup"
+      ]
+    },
+    "wg_public_key": {
+      "description": "chave pública WireGuard: 32 bytes em base64 (44 caracteres terminados em =)",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$"
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "public_ip",
+        "vpn_ip"
+      ],
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/role"
+        },
+        "public_ip": {
+          "$ref": "#/$defs/ipv4"
+        },
+        "vpn_ip": {
+          "$ref": "#/$defs/ipv4"
+        },
+        "wg_public_key": {
+          "$ref": "#/$defs/wg_public_key"
+        },
+        "description": {
+          "type": "string"
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/service"
+          }
+        }
+      }
+    },
+    "service": {
+      "description": "Serviço de banco exposto na VPN (SIVN-FW-006).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "port",
+        "allow_roles"
+      ],
+      "properties": {
+        "name": {
+          "description": "nome do serviço: letras minúsculas, números e hífen",
+          "type": "string",
+          "maxLength": 63,
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "port": {
+          "$ref": "#/$defs/port"
+        },
+        "protocol": {
+          "enum": [
+            "tcp",
+            "udp"
+          ],
+          "default": "tcp"
+        },
+        "allow_roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/role"
+          }
+        },
+        "allow_operators": {
+          "type": "boolean",
+          "default": false,
+          "description": "Libera o acesso direto das estações (SIVN-FW-008)."
+        }
+      }
+    },
+    "operator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "vpn_ip"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "person",
+            "automation"
+          ]
+        },
+        "vpn_ip": {
+          "$ref": "#/$defs/ipv4"
+        },
+        "wg_public_key": {
+          "$ref": "#/$defs/wg_public_key"
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "daily": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 7,
+          "description": "Quantos backups diários manter."
+        },
+        "weekly": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 5,
+          "description": "Quantos backups semanais manter."
+        },
+        "monthly": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 12,
+          "description": "Quantos backups mensais manter."
+        },
+        "yearly": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 5,
+          "description": "Quantos backups anuais manter."
+        }
+      }
+    }
+  }
+}

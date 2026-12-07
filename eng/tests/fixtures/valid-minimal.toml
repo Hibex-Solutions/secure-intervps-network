@@ -1,0 +1,35 @@
+# Rede mínima conforme, usada como base dos testes. As chaves são falsas.
+standard = "0.1"
+
+[network]
+name = "acme-prod"
+workload_cidr = "10.50.0.0/16"
+operator_cidr = "172.16.0.0/16"
+
+[nodes.web-01]
+role = "web"
+public_ip = "203.0.113.10"
+vpn_ip = "10.50.1.1"
+wg_public_key = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+
+[nodes.db-01]
+role = "db"
+public_ip = "203.0.113.20"
+vpn_ip = "10.50.2.1"
+wg_public_key = "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBA="
+
+[[nodes.db-01.services]]
+name = "postgres"
+port = 5432
+allow_roles = ["web"]
+
+[nodes.backup-01]
+role = "backup"
+public_ip = "203.0.113.30"
+vpn_ip = "10.50.3.1"
+wg_public_key = "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCA="
+
+[operators.maria]
+kind = "person"
+vpn_ip = "172.16.1.1"
+wg_public_key = "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDA="
