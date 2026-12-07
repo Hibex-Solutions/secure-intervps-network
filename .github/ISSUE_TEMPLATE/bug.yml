@@ -1,0 +1,51 @@
+name: Erro
+description: Algo na norma, no ferramental, no instalador ou nos runbooks não funciona como descrito.
+title: "[erro] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por relatar. **Vulnerabilidades não são relatadas aqui**: siga o SECURITY.md.
+        Não cole IPs públicos reais, chaves ou o seu `sivn-network.toml` completo.
+  - type: input
+    id: version
+    attributes:
+      label: Versão do SIVN
+      description: A versão do `sivn.lock`, a tag ou o commit da `main`.
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Onde está o problema
+      options:
+        - Norma (docs/standards)
+        - Ferramental (hibex-sivn)
+        - Instalador (install.sh)
+        - Runbook
+        - Site
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: IDs da norma envolvidos
+      description: Se o `diagnose` citou alguma regra, informe o ID.
+      placeholder: SIVN-FW-004
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu
+      description: O que você esperava e o que aconteceu. Inclua a saída do comando, sem dados sensíveis.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Como reproduzir
+      description: Passos, papel do nó, provedor e sistema da estação (Linux, macOS ou WSL2).
+    validations:
+      required: true

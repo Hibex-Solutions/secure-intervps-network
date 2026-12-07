@@ -1,0 +1,40 @@
+name: Proposta de mudança
+description: Proponha uma regra nova, uma mudança na norma ou um recurso no produto.
+title: "[proposta] "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de propor, confira a visão do produto e as ADRs: talvez a decisão já tenha sido
+        tomada e registrada. Se a proposta for aceita, ela vira uma mudança do OpenSpec.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: Que problema esta proposta resolve? Para quem?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: O que você sugere. Alternativas que você considerou também ajudam.
+    validations:
+      required: true
+  - type: input
+    id: adrs
+    attributes:
+      label: ADRs e IDs da norma afetados
+      placeholder: ADR-0011, SIVN-FW-004
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Quebra compatibilidade?
+      description: Muda a norma ou o formato do `sivn-network.toml` de forma incompatível?
+      options:
+        - Não sei
+        - Não
+        - Sim
+    validations:
+      required: true

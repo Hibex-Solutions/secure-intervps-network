@@ -1,0 +1,16 @@
+Documentação do Secure Inter-VPS Network (SIVN)
+Copyright 2026 Hibex Solutions
+
+Todo o conteúdo da pasta docs/ deste repositório (textos, tabelas e
+diagramas) é licenciado sob a Creative Commons Atribuição 4.0 Internacional
+(CC BY 4.0), salvo indicação em contrário no próprio arquivo.
+
+Você pode copiar, redistribuir, adaptar e usar comercialmente este conteúdo,
+desde que dê o crédito apropriado ("Secure Inter-VPS Network, Hibex
+Solutions"), forneça um link para a licença e indique se fez alterações.
+
+Resumo da licença: https://creativecommons.org/licenses/by/4.0/deed.pt-br
+Texto legal:       https://creativecommons.org/licenses/by/4.0/legalcode.pt
+
+O código do repositório (fora de docs/) é licenciado sob a Apache License 2.0;
+veja o arquivo LICENSE na raiz. As exceções estão no arquivo NOTICE.

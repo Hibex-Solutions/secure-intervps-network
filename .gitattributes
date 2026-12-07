@@ -1,0 +1,11 @@
+# Todo texto é normalizado para LF no repositório e na cópia de trabalho.
+* text=auto eol=lf
+
+# Scripts de shell precisam de LF em qualquer sistema (ADR-0016).
+*.sh text eol=lf
+
+# Binários
+*.png  binary
+*.jpg  binary
+*.woff2 binary
+*.pdf  binary

@@ -1,0 +1,29 @@
+Secure Inter-VPS Network (SIVN)
+Copyright 2026 Hibex Solutions
+
+Este produto é desenvolvido pela Hibex Solutions (https://hibex.co).
+
+LICENÇAS DESTE REPOSITÓRIO
+--------------------------
+
+1. Código: ferramental, instalador, gerador do site, esquemas e templates
+   (tudo fora de docs/ e de vendor/) é licenciado sob a Apache License,
+   Version 2.0. Veja o arquivo LICENSE.
+
+2. Documentação: o conteúdo de docs/ é licenciado sob a Creative Commons
+   Atribuição 4.0 Internacional (CC BY 4.0). Veja docs/LICENSE.
+
+3. Design system da Hibex: a pasta vendor/hibex/, quando presente, contém
+   uma cópia do design system da Hibex Solutions (folhas de estilo, scripts,
+   documentação, logotipos e demais ativos de marca). Ela NÃO é coberta pela
+   Apache License 2.0 nem pela CC BY 4.0:
+
+   - Folhas de estilo, scripts, documentação e ativos de marca:
+     Copyright Hibex Solutions. Todos os direitos reservados. A cópia está
+     neste repositório apenas para gerar o site do projeto.
+   - "Hibex", o logotipo e o símbolo da Hibex são marcas da Hibex Solutions.
+     Forks e trabalhos derivados não podem usá-los de modo que sugira
+     endosso ou autoria da Hibex Solutions.
+   - As fontes incluídas (IBM Plex Serif, IBM Plex Mono, Questrial, Caveat)
+     mantêm a SIL Open Font License 1.1, e os ícones derivados do Lucide
+     mantêm a licença ISC. Os textos dessas licenças acompanham os arquivos.

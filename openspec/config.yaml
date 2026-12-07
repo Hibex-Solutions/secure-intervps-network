@@ -1,32 +1,26 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+# Contexto do projeto: só o que um agente não deduz lendo o repositório.
+# As regras completas estão em AGENTS.md e nas ADRs (docs/adrs/).
+context: |
+  Secure Inter-VPS Network (SIVN): padrão aberto para uma rede privada segura entre VPS
+  (Ubuntu Server 26.04, WireGuard em malha, UFW, Docker, Kamal), com o CLI hibex-sivn e um
+  site de documentação versionada. A visão está em docs/product/vision.md.
+  Textos em português do Brasil; nomes de arquivos, pastas, identificadores e chaves em inglês.
+  A norma (docs/standards/) é a fonte única das regras, cada uma com ID SIVN-<ÁREA>-<NNN>;
+  as especificações descrevem o comportamento do ferramental, do instalador e do site e
+  citam esses IDs sem repetir o texto das regras.
+  Decisões com alternativas reais viram ADR em docs/adrs/; contrariar uma ADR aceita exige
+  uma ADR nova que a substitua.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
-
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+rules:
+  proposal:
+    - Citar as decisões da visão (D1 a D27) e as ADRs afetadas pela mudança.
+    - Dizer se a mudança altera a norma e quais IDs SIVN-* cria, altera ou retira.
+  specs:
+    - Referenciar regras da norma pelo ID SIVN-*; nunca copiar o texto da regra.
+  design:
+    - Quando uma decisão tiver alternativas reais e valer além desta mudança, criar ou
+      substituir uma ADR em docs/adrs/ em vez de decidir só no design.
+  tasks:
+    - Incluir a atualização do índice de ADRs e do CHANGELOG.md quando a mudança os afetar.

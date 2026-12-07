@@ -1,0 +1,83 @@
+# AGENTS.md
+
+Instruções para agentes de IA que trabalham neste repositório. Pessoas também podem ler: é o
+resumo das regras do projeto.
+
+## O projeto
+
+**Secure Inter-VPS Network (SIVN)**: um padrão aberto, verificável e independente de provedor
+para uma rede privada segura entre VPS (Ubuntu Server 26.04, WireGuard em malha, UFW, Docker,
+Kamal), com o ferramental `hibex-sivn`, que diagnostica e aplica o padrão, e um site com a
+documentação versionada.
+
+Comece pela [visão do produto](docs/product/vision.md) e pelo
+[índice de ADRs](docs/adrs/README.md). Estado atual: pré-1.0; só há documentação.
+
+## Idioma ([ADR-0002](docs/adrs/0002-language.md))
+
+- **Textos em português do Brasil**: documentação, norma, ADRs, artefatos do OpenSpec,
+  descrições de commit, issues e pull requests, mensagens do ferramental para o usuário.
+- **Nomes em inglês**: arquivos, pastas, identificadores no código, chaves do
+  `sivn-network.toml`, comandos e opções do CLI.
+
+## Onde fica cada coisa
+
+| Caminho | Conteúdo |
+|---|---|
+| `docs/product/vision.md` | Visão do produto e registro resumido das decisões |
+| `docs/adrs/` | Decisões, uma por arquivo, com índice em `README.md` |
+| `docs/standards/` | **A norma**: regras com ID `SIVN-<ÁREA>-<NNN>` |
+| `docs/guides/` | Conceitos, quickstart e guias de mantenedores |
+| `docs/runbooks/` | Procedimentos operacionais com pré-requisitos, passos e verificação |
+| `eng/` | Tudo o que é executável: CLI, instalador, templates, esquemas, diagramas, gerador do site |
+| `openspec/` | Especificações (`specs/`) e mudanças (`changes/`) do OpenSpec |
+| `vendor/hibex/` | Cópia do design system da Hibex (quando presente). **Nunca edite à mão** |
+
+## Norma × especificações ([ADR-0004](docs/adrs/0004-standard-and-specs.md))
+
+- Uma regra da norma é escrita **uma única vez**, em `docs/standards/`, com ID estável.
+- Especificações do OpenSpec **citam o ID** e não repetem o texto da regra.
+- IDs nunca são reaproveitados.
+- Termos normativos em maiúsculas: **DEVE**, **NÃO DEVE**, **DEVERIA**, **NÃO DEVERIA**,
+  **PODE**.
+
+## Fluxo de trabalho ([ADR-0003](docs/adrs/0003-spec-driven-ai-assisted-development.md))
+
+- Mudanças de comportamento, da norma ou de convenção começam por uma mudança do OpenSpec
+  (skills `openspec-*`). Não implemente sem tarefas aprovadas.
+- Correções pequenas de texto e de links não precisam de mudança.
+- Use sempre o CLI (`openspec new change`) para criar mudanças; nunca crie a pasta à mão.
+- **A IA escreve; pessoas decidem.** Não faça merge, não crie tags, não publique releases e não
+  aceite ADRs sem pedido explícito do mantenedor.
+
+## Decisões protegidas
+
+As ADRs aceitas valem até serem substituídas por outra ADR. Não contrarie uma delas no código
+ou na documentação; se a tarefa exigir isso, pare e proponha uma ADR nova. As mais citadas:
+
+- malha WireGuard completa, sem hub, interface `sivn0` ([0008](docs/adrs/0008-wireguard-full-mesh.md));
+- papel no terceiro octeto: `10.50.1.x` web, `10.50.2.x` db, `10.50.3.x` backup; operadores em
+  `172.16.x` ([0009](docs/adrs/0009-addressing.md));
+- um papel por nó, mínimo de 3 VPS ([0010](docs/adrs/0010-one-role-per-node.md));
+- usuários `admin-user`, `admin-<nome>`, `deploy-user`, `backup-user`
+  ([0013](docs/adrs/0013-users-and-access.md));
+- Python 3 só com a biblioteca padrão nos nós; definição única em `sivn-network.toml`
+  ([0014](docs/adrs/0014-python-and-toml.md));
+- `hibex-sivn` para o que se instala numa máquina, `sivn` para o vocabulário da norma
+  ([0015](docs/adrs/0015-naming-and-paths.md));
+- estações Linux e macOS; Windows só via WSL2 ([0016](docs/adrs/0016-operator-workstations.md)).
+
+## Segurança e segredos
+
+- **Nunca** escreva no repositório chaves privadas, senhas, tokens ou credenciais, nem em
+  exemplos. Use marcadores (`<CHAVE_PUBLICA>`) e os endereços de documentação
+  (`203.0.113.0/24`, `198.51.100.0/24`, `192.0.2.0/24`).
+- Não inclua dados pessoais além dos que já estão no repositório.
+- Ao escrever comandos para servidores, prefira passos que possam ser verificados antes de
+  irreversíveis (por exemplo, testar o SSH pela VPN antes de fechar o SSH público).
+
+## Commits
+
+[Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/) com o tipo em inglês
+e a descrição em pt-BR, por exemplo `docs(adrs): registra a decisão sobre ...`. Detalhes no
+[`CONTRIBUTING.md`](CONTRIBUTING.md). Faça commit só quando o mantenedor pedir.

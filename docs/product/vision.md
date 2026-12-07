@@ -691,32 +691,32 @@ Ordem sugerida de mudanças no OpenSpec:
 
 ## 22. Registro de decisões
 
-| # | Decisão |
-|---|---|
-| D1 | Rede em **malha completa**, sem hub: cada nó e cada estação de operador é peer de todos os nós; sem `ip_forward`; `AllowedIPs` como autenticação de origem |
-| D2 | **TOML + Python 3**, só com a biblioteca padrão nos nós |
-| D3 | Arquivo único de definição: **`sivn-network.toml`** |
-| D4 | Nomes de arquivos e pastas **em inglês**; textos **em pt-BR** |
-| D5 | Scripts, templates, esquemas, diagramas e gerador do site em **`eng/`** |
-| D6 | Destino da cópia externa de backup **agnóstico** |
-| D7 | Repositório de infra do usuário: a norma **recomenda que nunca seja público**; a responsabilidade é de quem adota |
-| D8 | Instalação só por **`curl -fsSL https://vpsnetwork.hibex.co/install.sh \| sh`**, sem PowerShell |
-| D9 | Estações suportadas: **Linux e macOS** oficialmente; **Windows só via WSL2**; Python ≥ 3.11 |
-| D10 | **Uma versão semver** para norma, ferramental e formato do arquivo; `main` é a próxima versão; releases imutáveis |
-| D11 | **Site e documentação versionados**, gerados a partir de `docs/` |
-| D12 | Norma em `docs/standards/` com IDs `SIVN-*`; especificações referenciam os IDs |
-| D13 | **Runbooks de ciclo de vida**: adicionar e remover nós (db só com backup conferido no centralizador), operadores, substituição, atualização de versão |
-| D14 | Domínio **vpsnetwork.hibex.co** |
-| D15 | **Apache-2.0** para o código; **CC BY 4.0** para a documentação |
-| D16 | Alerta de falha de backup **fora da v1** |
-| D17 | Site no **design system da Hibex**, família **Noite**, com **gerador próprio em Python** |
-| D18 | `vendor/hibex/` **versionado no repositório com licença própria**, fora da Apache-2.0, declarado no `NOTICE` |
-| D19 | Site publicado no **GitHub Pages**, com a branch `gh-pages` acumulando as versões |
-| D20 | WireGuard **dentro do WSL2** nas estações Windows |
-| D21 | Endereçamento com **papel no terceiro octeto** (`10.50.1.x` web, `10.50.2.x` db, `10.50.3.x` backup; `172.16.1.x` pessoas, `172.16.2.x` CI), base configurável; interface **`sivn0`**; porta **51820/udp** configurável |
-| D22 | **Um papel por nó** na v1; mínimo de 3 VPS |
-| D23 | Portas de banco **declaradas por serviço** no arquivo; operadores acessam bancos **por túnel SSH** por padrão |
-| D24 | **`admin-user`** de emergência e bootstrap + **`admin-<nome>`** por pessoa |
-| D25 | CLI **`hibex-sivn`**; caminhos FHS (`/opt`, `/etc`, `/var/lib`, `/var/log` com `hibex-sivn`); `hibex-sivn` nomeia o que se instala, `sivn` é o vocabulário da norma |
-| D26 | Cópia externa de backup com **restic**, modo só-acréscimo recomendado |
-| D27 | Navegação do site **segue o design system** (três cantos, sem barra lateral); o que faltar vira pedido ao design system |
+| # | Decisão | ADR |
+|---|---|---|
+| D1 | Rede em **malha completa**, sem hub: cada nó e cada estação de operador é peer de todos os nós; sem `ip_forward`; `AllowedIPs` como autenticação de origem | [0008](../adrs/0008-wireguard-full-mesh.md) |
+| D2 | **TOML + Python 3**, só com a biblioteca padrão nos nós | [0014](../adrs/0014-python-and-toml.md) |
+| D3 | Arquivo único de definição: **`sivn-network.toml`** | [0014](../adrs/0014-python-and-toml.md) |
+| D4 | Nomes de arquivos e pastas **em inglês**; textos **em pt-BR** | [0002](../adrs/0002-language.md) |
+| D5 | Scripts, templates, esquemas, diagramas e gerador do site em **`eng/`** | [0019](../adrs/0019-site.md) |
+| D6 | Destino da cópia externa de backup **agnóstico** | [0017](../adrs/0017-backup.md) |
+| D7 | Repositório de infra do usuário: a norma **recomenda que nunca seja público**; a responsabilidade é de quem adota | [0018](../adrs/0018-user-infrastructure-repository.md) |
+| D8 | Instalação só por **`curl -fsSL https://vpsnetwork.hibex.co/install.sh \| sh`**, sem PowerShell | [0006](../adrs/0006-versioning-and-distribution.md) |
+| D9 | Estações suportadas: **Linux e macOS** oficialmente; **Windows só via WSL2**; Python ≥ 3.11 | [0016](../adrs/0016-operator-workstations.md) |
+| D10 | **Uma versão semver** para norma, ferramental e formato do arquivo; `main` é a próxima versão; releases imutáveis | [0006](../adrs/0006-versioning-and-distribution.md) |
+| D11 | **Site e documentação versionados**, gerados a partir de `docs/` | [0019](../adrs/0019-site.md) |
+| D12 | Norma em `docs/standards/` com IDs `SIVN-*`; especificações referenciam os IDs | [0004](../adrs/0004-standard-and-specs.md) |
+| D13 | **Runbooks de ciclo de vida**: adicionar e remover nós (db só com backup conferido no centralizador), operadores, substituição, atualização de versão | [0018](../adrs/0018-user-infrastructure-repository.md) |
+| D14 | Domínio **vpsnetwork.hibex.co** | [0019](../adrs/0019-site.md) |
+| D15 | **Apache-2.0** para o código; **CC BY 4.0** para a documentação | [0005](../adrs/0005-licensing.md) |
+| D16 | Alerta de falha de backup **fora da v1** | [0017](../adrs/0017-backup.md) |
+| D17 | Site no **design system da Hibex**, família **Noite**, com **gerador próprio em Python** | [0019](../adrs/0019-site.md) |
+| D18 | `vendor/hibex/` **versionado no repositório com licença própria**, fora da Apache-2.0, declarado no `NOTICE` | [0005](../adrs/0005-licensing.md) |
+| D19 | Site publicado no **GitHub Pages**, com a branch `gh-pages` acumulando as versões | [0019](../adrs/0019-site.md) |
+| D20 | WireGuard **dentro do WSL2** nas estações Windows | [0016](../adrs/0016-operator-workstations.md) |
+| D21 | Endereçamento com **papel no terceiro octeto** (`10.50.1.x` web, `10.50.2.x` db, `10.50.3.x` backup; `172.16.1.x` pessoas, `172.16.2.x` CI), base configurável; interface **`sivn0`**; porta **51820/udp** configurável | [0009](../adrs/0009-addressing.md) |
+| D22 | **Um papel por nó** na v1; mínimo de 3 VPS | [0010](../adrs/0010-one-role-per-node.md) |
+| D23 | Portas de banco **declaradas por serviço** no arquivo; operadores acessam bancos **por túnel SSH** por padrão | [0011](../adrs/0011-firewall-and-exposure.md) |
+| D24 | **`admin-user`** de emergência e bootstrap + **`admin-<nome>`** por pessoa | [0013](../adrs/0013-users-and-access.md) |
+| D25 | CLI **`hibex-sivn`**; caminhos FHS (`/opt`, `/etc`, `/var/lib`, `/var/log` com `hibex-sivn`); `hibex-sivn` nomeia o que se instala, `sivn` é o vocabulário da norma | [0015](../adrs/0015-naming-and-paths.md) |
+| D26 | Cópia externa de backup com **restic**, modo só-acréscimo recomendado | [0017](../adrs/0017-backup.md) |
+| D27 | Navegação do site **segue o design system** (três cantos, sem barra lateral); o que faltar vira pedido ao design system | [0019](../adrs/0019-site.md) |

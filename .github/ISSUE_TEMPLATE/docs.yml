@@ -1,0 +1,18 @@
+name: Documentação
+description: Algo está confuso, errado ou faltando na documentação, ou você tem uma dúvida de uso.
+title: "[docs] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Página ou arquivo
+      placeholder: docs/guides/... ou https://vpsnetwork.hibex.co/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: O que precisa melhorar
+    validations:
+      required: true
