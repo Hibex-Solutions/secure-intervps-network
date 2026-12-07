@@ -48,6 +48,10 @@ publicada) e o primeiro código: o comando `validate` do `hibex-sivn`, em `eng/`
   ele vai em notas, nas especificações ou nos guias.
 - Especificações do OpenSpec **citam o ID** e não repetem o texto da regra.
 - IDs nunca são reaproveitados.
+- Ao criar, alterar ou retirar uma regra, revise o
+  [mapeamento de controles ISO](docs/guides/iso-controls.md). O SIVN **apoia** controles da
+  ISO/IEC 27001; nunca escreva que ele, ou quem o adota, é conforme ou certificado, e não copie
+  o texto da ISO ([ADR-0026](docs/adrs/0026-iso-controls-mapping.md)).
 - Termos normativos em maiúsculas: **DEVE**, **NÃO DEVE**, **DEVERIA**, **NÃO DEVERIA**,
   **PODE**.
 
