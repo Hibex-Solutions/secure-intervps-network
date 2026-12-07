@@ -11,7 +11,8 @@ Kamal), com o ferramental `hibex-sivn`, que diagnostica e aplica o padrão, e um
 documentação versionada.
 
 Comece pela [visão do produto](docs/product/vision.md) e pelo
-[índice de ADRs](docs/adrs/README.md). Estado atual: pré-1.0; só há documentação.
+[índice de ADRs](docs/adrs/README.md). Estado atual: pré-1.0; há a norma 0.1.0 (ainda não
+publicada) e nenhum código.
 
 ## Idioma ([ADR-0002](docs/adrs/0002-language.md))
 
@@ -35,7 +36,13 @@ Comece pela [visão do produto](docs/product/vision.md) e pelo
 
 ## Norma × especificações ([ADR-0004](docs/adrs/0004-standard-and-specs.md))
 
-- Uma regra da norma é escrita **uma única vez**, em `docs/standards/`, com ID estável.
+- Uma regra da norma é escrita **uma única vez**, em `docs/standards/`, com ID estável. As
+  áreas são `STACK`, `BASE`, `ROLE`, `ADDR`, `WG`, `USR`, `FW` e `BKP`, uma por arquivo.
+- Cada regra é de **contrato** (nome ou caminho literal) ou de **resultado** (efeito
+  observável, sem prescrever o mecanismo), e segue a anatomia da
+  [ADR-0021](docs/adrs/0021-standard-format.md): título só com o ID e metadados. Não escreva
+  mecanismo (`iptables`, `AllowedIPs`, `sshd_config`...) no texto de uma regra de resultado;
+  ele vai em notas, nas especificações ou nos guias.
 - Especificações do OpenSpec **citam o ID** e não repetem o texto da regra.
 - IDs nunca são reaproveitados.
 - Termos normativos em maiúsculas: **DEVE**, **NÃO DEVE**, **DEVERIA**, **NÃO DEVERIA**,

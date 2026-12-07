@@ -11,6 +11,11 @@ ferramental e o formato do arquivo de definição
 
 ### Adicionado
 
+- Norma 0.1.0 em [`docs/standards/`](docs/standards/README.md): 66 regras em oito áreas
+  (`STACK`, `BASE`, `ROLE`, `ADDR`, `WG`, `USR`, `FW`, `BKP`), glossário e definição de rede
+  conforme.
+- ADR-0020 (linha de base do nó), ADR-0021 (formato da norma) e ADR-0022 (encaminhamento de
+  pacotes nos nós com Docker, substituindo o item 2 da ADR-0008).
 - Visão do produto ([`docs/product/vision.md`](docs/product/vision.md)).
 - ADRs 0001 a 0019 com as decisões iniciais ([`docs/adrs/`](docs/adrs/README.md)).
 - Documentos de projeto open source: `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`,

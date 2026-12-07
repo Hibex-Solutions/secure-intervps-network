@@ -19,7 +19,7 @@ uma decisão da visão, a ADR vale mais.
 | [0005](0005-licensing.md) | Licenças: Apache-2.0, CC BY 4.0 e a exceção do design system | aceita |
 | [0006](0006-versioning-and-distribution.md) | Versão semver única e distribuição por releases imutáveis | aceita |
 | [0007](0007-ubuntu-server-26-04.md) | Ubuntu Server 26.04 LTS como sistema dos nós | aceita |
-| [0008](0008-wireguard-full-mesh.md) | WireGuard em malha completa, sem hub | aceita |
+| [0008](0008-wireguard-full-mesh.md) | WireGuard em malha completa, sem hub | aceita; item 2 substituído pela 0022 |
 | [0009](0009-addressing.md) | Endereçamento: papel no terceiro octeto | aceita |
 | [0010](0010-one-role-per-node.md) | Um papel por nó e mínimo de 3 VPS | aceita |
 | [0011](0011-firewall-and-exposure.md) | Firewall: UFW, travas na `DOCKER-USER`, portas por serviço e túnel SSH | aceita |
@@ -31,6 +31,9 @@ uma decisão da visão, a ADR vale mais.
 | [0017](0017-backup.md) | Backup: pull centralizado, retenção e cópia externa com restic | aceita |
 | [0018](0018-user-infrastructure-repository.md) | O repositório de infraestrutura do usuário e o ciclo de vida da rede | aceita |
 | [0019](0019-site.md) | Site: design system da Hibex, gerador próprio, versões por ref e GitHub Pages | aceita |
+| [0020](0020-node-baseline.md) | Linha de base do nó: SSH, atualizações, relógio, fuso e hostname | aceita |
+| [0021](0021-standard-format.md) | Formato da norma: contrato e resultado, conformidade e versão | aceita |
+| [0022](0022-forwarding-with-docker.md) | Encaminhamento de pacotes nos nós com Docker | aceita |
 
 ## Como propor uma decisão nova
 
