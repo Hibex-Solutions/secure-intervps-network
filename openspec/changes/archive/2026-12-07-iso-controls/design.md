@@ -5,7 +5,7 @@
 A norma 0.1.0 tem 66 regras em oito áreas, e várias delas correspondem a controles técnicos do
 Anexo A da ISO/IEC 27001:2022: rede, acesso, autenticação, criptografia, backup e
 atualizações. O texto da ISO é pago e protegido por direitos autorais. A documentação do SIVN é
-pública e licenciada sob CC BY 4.0 ([ADR-0005](../../../docs/adrs/0005-licensing.md)).
+pública e licenciada sob CC BY 4.0 ([ADR-0005](../../../../docs/adrs/0005-licensing.md)).
 Ninguém no projeto tem hoje acesso ao texto oficial da norma.
 
 A ISO/IEC 27001 certifica o sistema de gestão da segurança da informação (SGSI) de uma
@@ -49,7 +49,7 @@ O mapeamento fica em `docs/guides/iso-controls.md`, organizado por controle, que
 auditor lê.
 
 - **Alternativa descartada: um campo "Referências ISO" em cada regra da norma.** Muda a
-  anatomia da [ADR-0021](../../../docs/adrs/0021-standard-format.md), espalha o mapeamento em
+  anatomia da [ADR-0021](../../../../docs/adrs/0021-standard-format.md), espalha o mapeamento em
   oito arquivos e duplica a página. Se o site quiser mostrar os controles de cada regra, ele
   gera a partir da página.
 - **Alternativa descartada: um arquivo em `docs/standards/`.** A pasta é a norma, com regras e
