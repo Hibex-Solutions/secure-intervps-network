@@ -5,7 +5,8 @@
 | Você quer... | Vá para |
 |---|---|
 | Entender um conceito ou uma decisão | A [visão do produto](docs/product/vision.md) e as [ADRs](docs/adrs/README.md) |
-| Tirar uma dúvida de uso | **GitHub Discussions** deste repositório, quando estiver ativado; até lá, uma issue com o formulário de documentação |
+| Tirar uma dúvida de uso | A categoria [Dúvidas](https://github.com/Hibex-Solutions/secure-intervps-network/discussions) do GitHub Discussions |
+| Sugerir uma ideia ainda sem forma de proposta | A categoria Ideias do [GitHub Discussions](https://github.com/Hibex-Solutions/secure-intervps-network/discussions) |
 | Relatar um erro na norma, no ferramental ou na documentação | Uma issue, com o formulário correspondente |
 | Propor uma mudança | Uma issue com o formulário de proposta (veja o [`CONTRIBUTING.md`](CONTRIBUTING.md)) |
 | Relatar uma vulnerabilidade | **Nunca em público**: siga o [`SECURITY.md`](SECURITY.md) |
