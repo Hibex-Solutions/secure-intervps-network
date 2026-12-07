@@ -5,11 +5,11 @@
 O motivo e a divisão do ferramental estão em `proposal.md`, e o comportamento, nas specs
 `definition-file` e `validate-command`. O que molda o desenho:
 
-- [ADR-0014](../../../docs/adrs/0014-python-and-toml.md): Python 3, só a biblioteca padrão nos
+- [ADR-0014](../../../../docs/adrs/0014-python-and-toml.md): Python 3, só a biblioteca padrão nos
   nós, TOML lido com o `tomllib` (Python 3.11 ou mais recente), JSON Schema em `eng/schemas/`.
   Ela deixou em aberto como validar sem dependências e qual ferramenta de formatação usar.
-- [ADR-0021](../../../docs/adrs/0021-standard-format.md): cada regra tem um ID estável, e o link
-  da regra segue o formato da [ADR-0004](../../../docs/adrs/0004-standard-and-specs.md).
+- [ADR-0021](../../../../docs/adrs/0021-standard-format.md): cada regra tem um ID estável, e o link
+  da regra segue o formato da [ADR-0004](../../../../docs/adrs/0004-standard-and-specs.md).
 - Ainda não há código no repositório: esta mudança cria o esqueleto que as próximas usam.
 
 ## Goals / Non-Goals
@@ -122,7 +122,7 @@ decide como os dois são empacotados juntos.
 | Formatação e lint | ruff (`ruff format`, `ruff check`), com versão fixada e configurada no `pyproject.toml`; linha de 100 caracteres, alvo Python 3.11 | black + flake8 + isort: três ferramentas para o mesmo trabalho |
 | Versões do Python | CI com 3.11, 3.12, 3.13 e 3.14 | só a mais recente: esconderia incompatibilidades com o mínimo da estação |
 | Tipagem | anotações de tipo em todo o código, sem verificador de tipos na CI por enquanto | mypy na CI: entra quando o código crescer |
-| Mensagens | textos para o usuário em pt-BR; identificadores em inglês ([ADR-0002](../../../docs/adrs/0002-language.md)) | — |
+| Mensagens | textos para o usuário em pt-BR; identificadores em inglês ([ADR-0002](../../../../docs/adrs/0002-language.md)) | — |
 | CI | GitHub Actions, em todo push e PR: um job de lint e um job de testes por versão do Python | — |
 
 ### 6. Saída e códigos

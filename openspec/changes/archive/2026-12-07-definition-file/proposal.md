@@ -11,7 +11,7 @@ estação. Todas as mudanças seguintes do ferramental dependem desse formato.
 A divisão do ferramental fica assim:
 
 1. **`definition-file`** (esta): esqueleto do código, esquema, leitura do arquivo e `validate`.
-2. Spikes da [seção 20 da visão](../../../docs/product/vision.md#20-riscos-e-pontos-a-validar),
+2. Spikes da [seção 20 da visão](../../../../docs/product/vision.md#20-riscos-e-pontos-a-validar),
    em paralelo, como mudança de pesquisa.
 3. `diagnose`: somente leitura no nó.
 4. `apply`: fases bootstrap, network e lockdown.
@@ -23,7 +23,7 @@ A divisão do ferramental fica assim:
 - **Esquema do `sivn-network.toml`** em `eng/schemas/sivn-network.schema.json`, que também
   serve para autocompletar e sublinhar erros nos editores. Em relação ao rascunho da visão:
   - o campo `standard` declara a versão da norma;
-  - `wg_interface` sai, porque [SIVN-WG-001](../../../docs/standards/wireguard.md#sivn-wg-001)
+  - `wg_interface` sai, porque [SIVN-WG-001](../../../../docs/standards/wireguard.md#sivn-wg-001)
     fixa a interface `sivn0`;
   - as chaves públicas ficam opcionais até o bootstrap;
   - os operadores ganham o campo `kind`;
@@ -54,7 +54,7 @@ Nenhuma.
 
 ## Impact
 
-- **Decisões da visão:** D2 e D3 ([ADR-0014](../../../docs/adrs/0014-python-and-toml.md)),
+- **Decisões da visão:** D2 e D3 ([ADR-0014](../../../../docs/adrs/0014-python-and-toml.md)),
   que esta mudança detalha. Também resolve a consequência em aberto da ADR-0014 sobre como
   validar sem dependências.
 - **ADRs novas:** 0024 e 0025. Nenhuma ADR existente é alterada.
