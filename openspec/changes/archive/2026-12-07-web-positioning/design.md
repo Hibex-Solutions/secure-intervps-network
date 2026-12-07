@@ -5,7 +5,7 @@
 O motivo está em `proposal.md`. O que molda o desenho:
 
 - A apresentação do projeto se repete em cinco lugares, e eles precisam dizer a mesma coisa:
-  - o cabeçalho e as seções 1, 3 e 17 da [visão](../../../docs/product/vision.md);
+  - o cabeçalho e as seções 1, 3 e 17 da [visão](../../../../docs/product/vision.md);
   - o `README.md`;
   - o `AGENTS.md`;
   - o roteiro do GitHub;
@@ -13,7 +13,7 @@ O motivo está em `proposal.md`. O que molda o desenho:
 - A visão já define o público como equipes com "de 3 a algumas dezenas" de VPS (seção 3), mas
   não diz que a escala pequena é uma escolha.
 - A norma 0.1.0 já explica o limite de endereçamento como escolha de escala pequena
-  ([`addressing.md`](../../../docs/standards/addressing.md)).
+  ([`addressing.md`](../../../../docs/standards/addressing.md)).
 
 ## Goals / Non-Goals
 

@@ -3,8 +3,8 @@
 ## Why
 
 Na prática, o SIVN já é um padrão para **software web**. A norma só aceita HTTP/HTTPS vindo da
-internet ([SIVN-FW-002](../../../docs/standards/firewall.md#sivn-fw-002)), o deploy é com o
-Kamal e o papel `web` é obrigatório ([SIVN-ROLE-002](../../../docs/standards/roles.md#sivn-role-002)).
+internet ([SIVN-FW-002](../../../../docs/standards/firewall.md#sivn-fw-002)), o deploy é com o
+Kamal e o papel `web` é obrigatório ([SIVN-ROLE-002](../../../../docs/standards/roles.md#sivn-role-002)).
 O SIVN também foi desenhado, de propósito, para **equipes e infraestruturas pequenas**. O limite
 de 254 nós por papel, que a norma 0.1.0 já explica em `addressing.md`, é a expressão mais
 visível dessa escolha.
