@@ -11,6 +11,11 @@ ferramental e o formato do arquivo de definição
 
 ### Adicionado
 
+- Guia [Como as regras do SIVN ajudam a implementar controles da ISO/IEC 27001](docs/guides/iso-controls.md):
+  mapeamento indicativo para 15 controles do Anexo A da edição de 2022, como usar isso numa
+  certificação e o que o SIVN não cobre.
+- ADR-0026: o SIVN apoia controles da ISO/IEC 27001, não certifica; o mapeamento é revisado a
+  cada mudança da norma (configuração do OpenSpec, `AGENTS.md` e checklist do pull request).
 - Comando `validate` do ferramental (`python3 -m hibex_sivn validate`): valida a estrutura do
   `sivn-network.toml` e as regras da norma que dependem só dele (`SIVN-ROLE-001`,
   `SIVN-ROLE-002`, `SIVN-ADDR-001` a `SIVN-ADDR-005`, `SIVN-FW-006`, `SIVN-BKP-008` e

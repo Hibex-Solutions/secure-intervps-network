@@ -579,6 +579,10 @@ acme-infra/
   jornada, ciclo de vida, fases do `apply`) ganham o seu diagrama.
 - **Gerador próprio em Python** (`eng/site/`, com `markdown-it-py` só no build), com templates
   feitos no design system. **Busca** com Pagefind, gerada depois do build.
+- **Destaque na home para os controles ISO:** a página do produto destaca o guia
+  [Como as regras do SIVN ajudam a implementar controles da ISO/IEC 27001](../guides/iso-controls.md),
+  porque ele pesa na decisão de quem adota o padrão
+  ([ADR-0026](../adrs/0026-iso-controls-mapping.md)).
 - **Seletor de versão** lido de `versions.json`. O GitHub Pages não faz redirecionamento: o
   `/latest/` é uma cópia.
 - **Identidade visual:** o **design system da Hibex**, a mesma linguagem de

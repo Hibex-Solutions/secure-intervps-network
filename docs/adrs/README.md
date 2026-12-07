@@ -37,6 +37,7 @@ uma decisão da visão, a ADR vale mais.
 | [0023](0023-web-focus-and-small-scale.md) | Foco em software web, escala pequena e simplicidade deliberada | aceita |
 | [0024](0024-definition-file-validation.md) | Validação do arquivo de definição: esquema como fonte e validador próprio | aceita |
 | [0025](0025-engineering-conventions.md) | Convenções de engenharia do código Python | aceita |
+| [0026](0026-iso-controls-mapping.md) | Mapeamento para controles da ISO/IEC 27001: o SIVN apoia, não certifica | aceita |
 
 ## Como propor uma decisão nova
 

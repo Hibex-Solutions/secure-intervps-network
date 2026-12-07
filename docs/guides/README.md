@@ -14,6 +14,8 @@ diagramas e dos exemplos, para quem está conhecendo o padrão.
 - **Estação do operador:** pré-requisitos no Linux, no macOS e no Windows com WSL2
   ([visão, seção 13](../product/vision.md#13-a-estação-do-operador)).
 - **Kamal sobre o SIVN:** como apontar o `deploy.yml` para os endereços da VPN.
+- **[Controles ISO/IEC 27001](iso-controls.md):** quais controles do Anexo A as regras do SIVN
+  ajudam a implementar, como usar isso numa certificação e o que o SIVN não cobre.
 - **[`maintainers/`](maintainers/github-repository.md):** guias para quem mantém este
   repositório.
 

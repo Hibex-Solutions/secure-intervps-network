@@ -51,6 +51,7 @@ ser simples: quem cresce muito além disso já tem escala para modelos mais elab
 | [Visão do produto](docs/product/vision.md) | O problema, a promessa, os conceitos e todas as decisões |
 | [Decisões (ADRs)](docs/adrs/README.md) | O porquê de cada escolha e as alternativas descartadas |
 | [Norma](docs/standards/README.md) | O que cada nó deve ser: 66 regras com ID, versão 0.1.0 (não publicada) |
+| [Controles ISO/IEC 27001](docs/guides/iso-controls.md) | Quais controles do Anexo A as regras do SIVN ajudam a implementar, e o que fica com a sua organização |
 | [Guias](docs/guides/README.md) | Conceitos e quickstart (em construção) |
 | [Runbooks](docs/runbooks/README.md) | Procedimentos operacionais (em construção) |
 

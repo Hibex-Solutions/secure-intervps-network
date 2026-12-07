@@ -24,3 +24,5 @@ rules:
       substituir uma ADR em docs/adrs/ em vez de decidir só no design.
   tasks:
     - Incluir a atualização do índice de ADRs e do CHANGELOG.md quando a mudança os afetar.
+    - Quando a mudança criar, alterar ou retirar regras da norma, incluir a tarefa de revisar o
+      mapeamento de controles ISO em docs/guides/iso-controls.md (ADR-0026).
