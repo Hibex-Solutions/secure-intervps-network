@@ -11,6 +11,8 @@ ferramental e o formato do arquivo de definição
 
 ### Adicionado
 
+- ADR-0023: foco em software web, equipes e infraestrutura pequenas e simplicidade deliberada,
+  refletido no subtítulo, na visão, no README e na descrição do repositório.
 - Norma 0.1.0 em [`docs/standards/`](docs/standards/README.md): 66 regras em oito áreas
   (`STACK`, `BASE`, `ROLE`, `ADDR`, `WG`, `USR`, `FW`, `BKP`), glossário e definição de rede
   conforme.

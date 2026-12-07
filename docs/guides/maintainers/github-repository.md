@@ -27,13 +27,14 @@ Endereço base dos links: `https://github.com/Hibex-Solutions/secure-intervps-ne
 Os valores vêm da [visão do produto, seção 17](../../product/vision.md#17-este-repositório).
 Na página inicial do repositório, clique na engrenagem ao lado de **About** (coluna da direita).
 
-- [ ] **Description:** *An open, provider-agnostic standard and toolkit to build a secure
-      private network across VPSs — Ubuntu Server 26.04, WireGuard mesh, UFW, Docker and
-      Kamal — with definition files, diagnose/apply tooling, runbooks and a backup policy.*
+- [ ] **Description:** *An open, provider-agnostic standard and toolkit to run web software
+      on a small, secure private network of VPSs — Ubuntu Server 26.04, WireGuard mesh, UFW,
+      Docker and Kamal — with definition files, diagnose/apply tooling, runbooks and a backup
+      policy.*
 - [ ] **Website:** `https://vpsnetwork.hibex.co`, só **quando o site existir**. Até lá, deixe
       vazio para não levar visitantes a um endereço que não responde.
 - [ ] **Topics:** `wireguard` `vps` `kamal` `docker` `ufw` `ubuntu` `infrastructure`
-      `devops` `security` `standard`
+      `devops` `security` `standard` `web` `web-applications`
 - [ ] Em **Include in the home page**, desmarcar *Packages* e *Deployments* (não usamos); manter
       *Releases*.
 

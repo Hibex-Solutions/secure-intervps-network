@@ -4,13 +4,13 @@
 
 O motivo está em `proposal.md`. O estado atual que molda o desenho:
 
-- As regras existem em texto corrido na [visão](../../../docs/product/vision.md) (seção 8) e
+- As regras existem em texto corrido na [visão](../../../../docs/product/vision.md) (seção 8) e
   na seção "Decisão" das ADRs 0007 a 0013 e 0017, às vezes já com **DEVE**. A
-  [ADR-0004](../../../docs/adrs/0004-standard-and-specs.md) fixou o formato do ID
+  [ADR-0004](../../../../docs/adrs/0004-standard-and-specs.md) fixou o formato do ID
   (`SIVN-<ÁREA>-<NNN>`), os termos da RFC 2119 e a âncora usada pelo `diagnose`
   (`.../standards/firewall#sivn-fw-004`).
 - Ainda não existe ferramental. O campo "Verificação" diz o que ele **deverá** verificar.
-- Os spikes da [seção 20 da visão](../../../docs/product/vision.md#20-riscos-e-pontos-a-validar)
+- Os spikes da [seção 20 da visão](../../../../docs/product/vision.md#20-riscos-e-pontos-a-validar)
   (backend de firewall do Docker no 26.04, imagens de fábrica) ainda não foram feitos.
 
 ## Goals / Non-Goals
@@ -44,7 +44,7 @@ Toda regra tem um de dois tipos:
   exceto 80/443", em vez de "DEVE haver regras na `DOCKER-USER`".
 
 O mecanismo das ADRs continua valendo como decisão de implementação. A cadeia `DOCKER-USER` da
-[ADR-0011](../../../docs/adrs/0011-firewall-and-exposure.md), por exemplo, vira assunto das
+[ADR-0011](../../../../docs/adrs/0011-firewall-and-exposure.md), por exemplo, vira assunto das
 especificações e dos guias, não da norma. Isso **não contraria** a ADR-0011: a norma passa a
 exigir o efeito, e o ferramental continua usando o mecanismo decidido.
 
@@ -88,7 +88,7 @@ separa a regra do contexto dela e dificulta linkar uma regra isolada.
   um aviso. Na 0.x não há registro formal de exceções.
 - A primeira versão publicada é a **0.1.0**. Antes da 1.0, uma regra pode mudar de texto ou de
   força numa versão minor. IDs **nunca** são reaproveitados
-  ([ADR-0004](../../../docs/adrs/0004-standard-and-specs.md)).
+  ([ADR-0004](../../../../docs/adrs/0004-standard-and-specs.md)).
 - Os IDs são numerados a partir de `001` em cada área, na ordem do arquivo, sem lacunas na
   0.1.0.
 

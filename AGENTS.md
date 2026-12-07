@@ -6,9 +6,12 @@ resumo das regras do projeto.
 ## O projeto
 
 **Secure Inter-VPS Network (SIVN)**: um padrão aberto, verificável e independente de provedor
-para uma rede privada segura entre VPS (Ubuntu Server 26.04, WireGuard em malha, UFW, Docker,
-Kamal), com o ferramental `hibex-sivn`, que diagnostica e aplica o padrão, e um site com a
-documentação versionada.
+para pôr **software web** no ar em algumas VPS ligadas por uma rede privada segura (Ubuntu
+Server 26.04, WireGuard em malha, UFW, Docker, Kamal), com o ferramental `hibex-sivn`, que
+diagnostica e aplica o padrão, e um site com a documentação versionada. Feito para equipes e
+infraestruturas **pequenas**: quando simplicidade e escala entram em conflito, o SIVN escolhe a
+simplicidade ([ADR-0023](docs/adrs/0023-web-focus-and-small-scale.md)). Não proponha mudanças
+que ampliem a escala ou o tipo de serviço sem uma ADR nova.
 
 Comece pela [visão do produto](docs/product/vision.md) e pelo
 [índice de ADRs](docs/adrs/README.md). Estado atual: pré-1.0; há a norma 0.1.0 (ainda não

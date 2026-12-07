@@ -1,17 +1,22 @@
 # Secure Inter-VPS Network (SIVN)
 
-> **A Unified Infrastructure & Deployment Network Standard**
+> **A Unified Infrastructure & Deployment Network Standard for Web Software**
 
-Um **padrão aberto, verificável e independente de provedor** para transformar algumas VPS
-comuns numa **rede privada segura entre elas**, pronta para receber software em contêineres
-com o Kamal, com **ferramentas que diagnosticam e aplicam** o padrão em cada servidor e
-**documentação versionada** que ensina e justifica cada escolha.
+Um **padrão aberto, verificável e independente de provedor** para pôr **software web** no ar
+em algumas VPS comuns, ligadas por uma **rede privada segura** entre elas: deploy com o Kamal,
+**ferramentas que diagnosticam e aplicam** o padrão em cada servidor e **documentação
+versionada** que ensina e justifica cada escolha.
+
+Feito para **equipes e infraestruturas pequenas**, de 3 a algumas dezenas de VPS. O SIVN escolhe
+ser simples: quem cresce muito além disso já tem escala para modelos mais elaborados
+([por quê](docs/adrs/0023-web-focus-and-small-scale.md)).
 
 > [!IMPORTANT]
-> **Estado atual: pré-1.0, em definição.** Este repositório ainda contém só a visão do
-> produto, as decisões (ADRs) e as convenções do projeto. A norma, o ferramental
-> `hibex-sivn`, o instalador e o site (<https://vpsnetwork.hibex.co>) ainda não existem.
-> Nada aqui deve ser usado em produção por enquanto.
+> **Estado atual: pré-1.0, em definição.** Este repositório contém a visão do produto, as
+> decisões (ADRs), as convenções do projeto e a [norma 0.1.0](docs/standards/README.md), ainda
+> não publicada. O ferramental `hibex-sivn`, o instalador e o site
+> (<https://vpsnetwork.hibex.co>) ainda não existem. Nada aqui deve ser usado em produção por
+> enquanto.
 
 ## A ideia
 
@@ -45,7 +50,7 @@ com o Kamal, com **ferramentas que diagnosticam e aplicam** o padrão em cada se
 |---|---|
 | [Visão do produto](docs/product/vision.md) | O problema, a promessa, os conceitos e todas as decisões |
 | [Decisões (ADRs)](docs/adrs/README.md) | O porquê de cada escolha e as alternativas descartadas |
-| [Norma](docs/standards/README.md) | O que cada nó deve ser (em construção) |
+| [Norma](docs/standards/README.md) | O que cada nó deve ser: 66 regras com ID, versão 0.1.0 (não publicada) |
 | [Guias](docs/guides/README.md) | Conceitos e quickstart (em construção) |
 | [Runbooks](docs/runbooks/README.md) | Procedimentos operacionais (em construção) |
 
